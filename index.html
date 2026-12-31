@@ -1,86 +1,174 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Acxel Lens · AI chat & Live Browser for Android</title>
-<meta name="description" content="Acxel Lens: chat with any AI using your own keys, watch any page live and find out why it goes viral.">
-<meta name="theme-color" content="#0B2BD6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230B2BD6'/%3E%3Cstop offset='1' stop-color='%2300C6E8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='white' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='5' fill='white'/%3E%3C/svg%3E">
+<title>Acxel Lens · Every AI in one app</title>
+<meta name="description" content="Acxel Lens by Acxel Studio: chat with ChatGPT, Claude, Gemini, Grok and more with your own keys, and find out why any post goes viral.">
+<meta property="og:title" content="Acxel Lens · Every AI in one app"><meta property="og:image" content="https://acxelstudio.github.io/acxel-lens-releases/shot-chat.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="app/icons/Icon-192.png">
 <style>
-:root{--b1:#0B2BD6;--b2:#00C6E8;--ink:#0E1220;--mut:#5B6275;--bg:#F6F7FB;--card:#fff}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px}
-.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--b1),var(--b2));display:grid;place-items:center}
-.logo i{width:16px;height:16px;border:4px solid #fff;border-radius:50%;display:block}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 60px}
-h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.03em}
+:root{--b1:#0B2BD6;--b2:#00C6E8;--ink:#0E1220;--mut:#5B6275;--line:#E8EAF1;--bg:#fff;--soft:#F5F7FC}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{overflow-x:hidden;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:10px}
+.links{display:flex;gap:26px;font-size:15px;color:var(--mut)}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;padding:15px 24px;border-radius:999px;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.primary{background:linear-gradient(135deg,var(--b1),#2563FF);color:#fff;box-shadow:0 12px 30px rgba(11,43,214,.28)}
+.ghost{background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(14,18,32,.06)}
+.small{padding:10px 18px;font-size:14px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:70px;padding-bottom:80px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mut);margin-bottom:22px}
+.pill b{color:var(--b1)}
+h1{font-size:clamp(40px,6.2vw,68px);line-height:1.02;letter-spacing:-.035em}
 h1 span{background:linear-gradient(90deg,var(--b1),var(--b2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:19px;color:var(--mut);margin:18px 0 28px;max-width:520px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--b1),#1F5BFF);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:16px;box-shadow:0 10px 30px rgba(11,43,214,.3);font-size:17px}
-.btn:active{transform:scale(.98)}
-.meta{color:var(--mut);font-size:14px;margin-top:12px}
-.phone{border-radius:34px;overflow:hidden;box-shadow:0 30px 80px rgba(14,18,32,.18);border:8px solid #fff;max-width:320px;margin:0 auto;background:#fff}
+.lead{font-size:19px;color:var(--mut);margin:22px 0 32px;max-width:540px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.meta{color:var(--mut);font-size:14px;margin-top:16px}
+.models{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.models span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.phones{position:relative;height:600px}
+.phone{position:absolute;width:280px;border-radius:38px;overflow:hidden;border:9px solid #0E1220;box-shadow:0 40px 90px rgba(14,18,32,.22);background:#fff}
 .phone img{width:100%;display:block}
-section{padding:50px 0}
-h2{font-size:32px;letter-spacing:-.02em;margin-bottom:24px}
+.p1{left:8%;top:0;z-index:2}.p2{right:2%;top:70px;transform:rotate(4deg);opacity:.98}
+section{padding:90px 0}
+.soft{background:var(--soft)}
+.eyebrow{color:var(--b1);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+.sub{color:var(--mut);font-size:18px;max-width:620px;margin-bottom:44px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 1px 0 rgba(14,18,32,.05),0 10px 30px rgba(14,18,32,.05)}
-.card b{display:block;font-size:17px;margin-bottom:6px}
-.card p{color:var(--mut);font-size:15px}
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.shots img{width:100%;border-radius:22px;box-shadow:0 14px 40px rgba(14,18,32,.12)}
-.notes{background:var(--card);border-radius:22px;padding:26px}
-.notes h3{margin:10px 0 6px}.notes ul{padding-left:20px;color:var(--mut)}
-.steps li{margin:8px 0;color:var(--mut)}
-footer{padding:40px 0;color:var(--mut);font-size:14px;text-align:center}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 10px 30px rgba(14,18,32,.04)}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(11,43,214,.1),rgba(0,198,232,.14));color:var(--b1);font-size:20px;margin-bottom:16px}
+.card b{display:block;font-size:17px;margin-bottom:6px}.card p{color:var(--mut);font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.split img{width:100%;max-width:330px;border-radius:30px;box-shadow:0 30px 70px rgba(14,18,32,.16);border:8px solid #fff;display:block;margin:0 auto}
+.checks{list-style:none;margin-top:18px}.checks li{padding:9px 0 9px 32px;position:relative;color:var(--mut)}
+.checks li:before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--b1);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:800}
+.shots{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 24px;scroll-snap-type:x mandatory}
+.shots img{width:240px;flex:none;border-radius:26px;box-shadow:0 18px 44px rgba(14,18,32,.14);scroll-snap-align:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.get{border-radius:28px;padding:34px;border:1px solid var(--line);background:#fff}
+.get h3{font-size:24px;margin-bottom:8px}.get p{color:var(--mut);margin-bottom:22px}
+.get.dark{background:linear-gradient(135deg,#0B1A8F,#0B2BD6 60%,#0aa6d6);color:#fff;border:none}.get.dark p{color:rgba(255,255,255,.8)}
+.get.dark .btn{background:#fff;color:var(--b1)}
+.notes{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+.notes h3{margin:4px 0 8px;font-size:18px}.notes ul{padding-left:20px;color:var(--mut)}.notes li{margin:5px 0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:14px}
+.step p{color:var(--mut);font-size:15px}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--mut);font-weight:400;font-size:20px;line-height:1}
+details[open] summary:after{content:"–"}details p{color:var(--mut);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:880px){.hero,.split,.two{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr}.links{display:none}.phones{height:470px;overflow:hidden}.phone{width:230px}.p1{left:0}.p2{right:-10px}.hero{padding-top:40px;padding-bottom:50px}section{padding:64px 0}.split .txt{order:-1}}
 </style></head><body>
-<div class="wrap">
-<nav><div class="brand"><div class="logo"><i></i></div>Acxel Lens</div><a class="btn" style="padding:10px 16px;font-size:15px" href="#download" data-dl>Download</a></nav>
-<div class="hero">
+<header><div class="wrap"><nav>
+ <a class="brand" href="#"><img src="app/icons/Icon-192.png" alt="">Acxel Lens</a>
+ <div class="links"><a href="#features">Features</a><a href="#analyzer">Analyzer</a><a href="#new">What's new</a><a href="#faq">FAQ</a></div>
+ <a class="btn primary small" href="app/">Open web app</a>
+</nav></div></header>
+
+<div class="wrap hero">
  <div>
-  <h1>Chat with any AI.<br><span>Watch any page live.</span></h1>
-  <p class="lead">Use ChatGPT, Claude, Gemini, Grok, DeepSeek and more with your own keys. Open any Facebook, TikTok, Instagram or YouTube page and let AI tell you why it goes viral.</p>
-  <a id="download" class="btn" href="https://github.com/acxelstudio/acxel-lens-releases/releases/latest" data-dl>⬇ Download for Android</a>
-  <div class="meta" id="ver">Latest version · checking…</div>
+  <div class="pill">New · <b id="pillv">v0.4.1</b> Copy, Edit &amp; Read aloud</div>
+  <h1>Every AI.<br><span>One clean app.</span></h1>
+  <p class="lead">Chat with ChatGPT, Claude, Gemini, Grok, DeepSeek and more using your own keys. Paste any TikTok, Facebook, Instagram or YouTube link and find out exactly why it goes viral.</p>
+  <div class="ctas">
+   <a class="btn primary" href="https://github.com/acxelstudio/acxel-lens-releases/releases/latest" data-dl>⬇ Download for Android</a>
+   <a class="btn ghost" href="app/">Use in browser →</a>
+  </div>
+  <div class="meta" id="ver">Free · Android 7+ · works in any browser</div>
+  <div class="models"><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Grok</span><span>DeepSeek</span><span>OpenRouter</span><span>+ any API</span></div>
  </div>
- <div class="phone"><img src="chat.png" alt="Acxel Lens chat"></div>
+ <div class="phones"><div class="phone p2"><img src="shot-dark.jpg" alt="Dark mode"></div><div class="phone p1"><img src="shot-chat.jpg" alt="Acxel Lens chat"></div></div>
 </div>
-<section><h2>Everything in one app</h2><div class="grid">
- <div class="card"><b>Every AI in one chat</b><p>Add your own API keys. They stay encrypted on your phone.</p></div>
- <div class="card"><b>Live Browser</b><p>Open any page, auto-scroll, capture and send it to a vision model for analysis.</p></div>
- <div class="card"><b>Connectors</b><p>GitHub, Google Drive, Supabase, Notion or any API. The AI asks before changing anything.</p></div>
- <div class="card"><b>Chat history</b><p>Start new chats anytime. Old chats stay saved and searchable.</p></div>
- <div class="card"><b>Master prompts</b><p>Save your best prompts and use them in one tap.</p></div>
- <div class="card"><b>Updates in the app</b><p>New versions show up inside the app. Tap Update now.</p></div>
+
+<section class="soft" id="features"><div class="wrap">
+ <div class="eyebrow">Features</div><h2>Built for creators who work fast</h2>
+ <p class="sub">Everything you use ChatGPT for, plus every other model, in one place that feels premium.</p>
+ <div class="grid">
+  <div class="card"><div class="ic">✦</div><b>Every AI in one chat</b><p>Switch models in one tap. Always the newest models, pulled live.</p></div>
+  <div class="card"><div class="ic">⧉</div><b>Copy any prompt</b><p>Every prompt and code block has a copy button. One tap, it's yours.</p></div>
+  <div class="card"><div class="ic">✎</div><b>Edit &amp; resend</b><p>Made a mistake? Edit your message and the chat restarts from there.</p></div>
+  <div class="card"><div class="ic">◉</div><b>Viral analysis</b><p>Watch a page live, capture it and let AI explain the hook, pacing and format.</p></div>
+  <div class="card"><div class="ic">⚡</div><b>Connectors</b><p>GitHub, Supabase, Notion or any API. The AI asks before it changes anything.</p></div>
+  <div class="card"><div class="ic">🔒</div><b>Your keys stay yours</b><p>Keys are encrypted on your device. No middleman, no extra fees.</p></div>
+ </div>
 </div></section>
-<section><h2>See it</h2><div class="shots"><img src="chat.png" alt=""><img src="browser.png" alt=""><img src="tools.png" alt=""><img src="connectors.png" alt=""></div></section>
-<section><h2>What's new</h2><div class="notes" id="notes">Loading…</div></section>
-<section><h2>How to install</h2><ol class="steps" style="padding-left:20px">
- <li>Tap <b>Download for Android</b> and open the APK.</li>
- <li>If asked, allow your browser to “Install unknown apps”.</li>
- <li>Open Acxel Lens, sign in with Google or continue as guest, add an API key.</li>
-</ol></section>
-<footer>© Acxel Studio · Acxel Lens</footer>
-</div>
+
+<section><div class="wrap split">
+ <div><img src="shot-menu.jpg" alt="Message menu"></div>
+ <div class="txt"><div class="eyebrow">Chat</div><h2>Feels like the apps you know. Better.</h2>
+  <ul class="checks"><li>Long-press any message: Copy, Select text, Edit, Share</li><li>Like, Dislike and Read aloud on every reply</li><li>Long prompts fold with "Show more"</li><li>Stop a reply anytime, jump to the bottom in one tap</li><li>Photo and video attachments, saved chats, master prompts</li><li>Light and dark, haptics on every tap</li></ul></div>
+</div></section>
+
+<section class="soft" id="analyzer"><div class="wrap split">
+ <div class="txt"><div class="eyebrow">Live Browser &amp; Link Analyzer</div><h2>Find out why it went viral</h2>
+  <p class="sub" style="margin-bottom:0">Open any post, let it auto-scroll and capture the screens. One tap sends them to your vision model with your own analysis prompt. On the web, paste a public link and Acxel Lens grabs the page for you.</p></div>
+ <div><img src="shot-browser.jpg" alt="Live Browser"></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="eyebrow">Screens</div><h2>See it in action</h2>
+ <div class="shots"><img src="shot-chat.jpg" alt=""><img src="shot-menu.jpg" alt=""><img src="shot-edit.jpg" alt=""><img src="shot-dark.jpg" alt=""><img src="shot-browser.jpg" alt=""><img src="shot-connectors.jpg" alt=""></div>
+</div></section>
+
+<section class="soft" id="get"><div class="wrap">
+ <div class="eyebrow">Get Acxel Lens</div><h2>Pick how you want to use it</h2><p class="sub">Same account, same look. Updates arrive inside the app.</p>
+ <div class="two">
+  <div class="get dark"><h3>Android app</h3><p id="apkmeta">Full experience with Live Browser. Updates install from inside the app.</p><a class="btn" href="https://github.com/acxelstudio/acxel-lens-releases/releases/latest" data-dl>⬇ Download APK</a></div>
+  <div class="get"><h3>Web app</h3><p>Open it on any phone or computer. Nothing to install.</p><a class="btn primary" href="app/">Open in browser →</a></div>
+ </div>
+</div></section>
+
+<section id="new"><div class="wrap">
+ <div class="eyebrow">Changelog</div><h2>What's new</h2>
+ <div class="notes" id="notes">Loading…</div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+ <div class="eyebrow">Install</div><h2>Ready in a minute</h2>
+ <div class="steps">
+  <div class="step"><b>Download</b><p>Tap Download APK and open the file.</p></div>
+  <div class="step"><b>Allow install</b><p>If asked, allow your browser to "Install unknown apps".</p></div>
+  <div class="step"><b>Add a key</b><p>Sign in with Google or continue as guest, then add any AI key.</p></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px">
+ <div class="eyebrow">FAQ</div><h2>Questions</h2>
+ <details><summary>Is Acxel Lens free?</summary><p>Yes. You only pay the AI company for what you use with your own key, and many have free tiers (Gemini, OpenRouter).</p></details>
+ <details><summary>Where do I get an API key?</summary><p>From the AI's own site: platform.openai.com, console.anthropic.com, aistudio.google.com, console.x.ai, platform.deepseek.com or openrouter.ai.</p></details>
+ <details><summary>Are my keys safe?</summary><p>Keys are encrypted and stored only on your device or browser. Acxel never sees them.</p></details>
+ <details><summary>How do updates work?</summary><p>The Android app checks for new versions and installs them inside the app. The web app is always the latest.</p></details>
+ <details><summary>Why can't the web app open my feed?</summary><p>Browsers block other sites from loading inside a page. The web Link Analyzer works with public links; use the Android app's Live Browser for anything you need to sign in to.</p></details>
+</div></section>
+
+<footer><div class="wrap"><div>© 2026 Acxel Studio · Acxel Lens</div><div><a href="app/">Web app</a> · <a href="https://github.com/acxelstudio/acxel-lens-releases/releases">Releases</a></div></div></footer>
+
 <script>
 (async()=>{try{
- const r=await fetch('https://api.github.com/repos/acxelstudio/acxel-lens-releases/releases/latest');
- if(!r.ok)throw 0;const j=await r.json();
- const a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));
+ const r=await fetch('https://api.github.com/repos/acxelstudio/acxel-lens-releases/releases/latest');if(!r.ok)throw 0;const j=await r.json();
+ const a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));const v=(j.tag_name||'').replace(/^v/,'');
  if(a)document.querySelectorAll('[data-dl]').forEach(e=>e.href=a.browser_download_url);
- const mb=a?(a.size/1048576).toFixed(1)+' MB · ':'';
- document.getElementById('ver').textContent='Version '+(j.tag_name||'').replace(/^v/,'')+' · '+mb+'Android 7+';
+ const mb=a?(a.size/1048576).toFixed(1)+' MB':'';
+ document.getElementById('ver').textContent='Free · Version '+v+(mb?' · '+mb:'')+' · Android 7+ · works in any browser';
+ document.getElementById('pillv').textContent='v'+v;
+ document.getElementById('apkmeta').textContent='Version '+v+(mb?' · '+mb:'')+'. Full experience with Live Browser. Updates install from inside the app.';
  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
- const body=(j.body||'').split('\n').filter(l=>!/^min_version:/i.test(l));
- let h='',inList=false;for(let l of body){l=l.trim();if(!l){continue}
-  if(/^#{1,3}\s/.test(l)){if(inList){h+='</ul>';inList=false}h+='<h3>'+esc(l.replace(/^#+\s*/,''))+'</h3>'}
-  else if(/^[-*]\s/.test(l)){if(!inList){h+='<ul>';inList=true}h+='<li>'+esc(l.slice(2)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>'}
-  else{h+='<p>'+esc(l)+'</p>'}}
- if(inList)h+='</ul>';document.getElementById('notes').innerHTML=h||'—';
-}catch(e){document.getElementById('ver').textContent='Android 7+';document.getElementById('notes').textContent='See the latest release on GitHub.'}})();
+ let h='',inL=false;for(let l of (j.body||'').split('\n')){l=l.trim();if(!l||/^min_version:/i.test(l))continue;
+  if(/^#{1,3}\s/.test(l)){if(inL){h+='</ul>';inL=false}h+='<h3>'+esc(l.replace(/^#+\s*/,''))+'</h3>'}
+  else if(/^[-*]\s/.test(l)){if(!inL){h+='<ul>';inL=true}h+='<li>'+esc(l.slice(2)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>'}
+  else h+='<p>'+esc(l)+'</p>'}
+ if(inL)h+='</ul>';document.getElementById('notes').innerHTML=h||'—';
+}catch(e){document.getElementById('notes').textContent='See the latest release on GitHub.'}})();
 </script>
 </body></html>
