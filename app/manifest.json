@@ -1,18 +1,43 @@
 {
+    "id": "/acxel-lens-releases/app/",
     "name": "Acxel Lens",
     "short_name": "Acxel Lens",
     "start_url": ".",
     "scope": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
-    "theme_color": "#0028C7",
+    "theme_color": "#FFFFFF",
     "description": "Chat with any AI using your own keys, and analyze any page. By Acxel Studio.",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
-        {"src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png"},
-        {"src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png"},
-        {"src": "icons/Icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
-        {"src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "lang": "en",
+    "dir": "auto",
+    "categories": [
+        "productivity",
+        "utilities"
     ]
 }
