@@ -1,0 +1,26 @@
+name: Attach APK to release
+on:
+  push:
+    paths: ['incoming/*.apk']
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload and publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          R: ${{ github.repository }}
+        run: |
+          set -e
+          for f in incoming/*.apk; do
+            n=$(basename "$f"); v=$(echo "$n" | sed -E 's/acxel-lens-([0-9.]+)-arm64.apk/\1/')
+            id=$(gh api "repos/$R/releases?per_page=30" --jq "[.[] | select(.draft and (.name|startswith(\"Acxel Lens $v\")))][0].id")
+            [ -n "$id" ] && [ "$id" != "null" ] || { echo "no draft for $v"; continue; }
+            curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/vnd.android.package-archive" \
+              --data-binary @"$f" "https://uploads.github.com/repos/$R/releases/$id/assets?name=$n" > /dev/null
+            gh api -X PATCH "repos/$R/releases/$id" -F draft=false -f make_latest=true -f tag_name="v$v" > /dev/null
+            echo "published v$v"
+          done
